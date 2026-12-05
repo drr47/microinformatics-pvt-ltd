@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { Html, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
@@ -11,7 +11,7 @@ const BASE_COLORS: Record<string, string> = {
 
 function Atom({ pos, color, hovered }: { pos: THREE.Vector3; color: string; hovered: boolean }) {
   const ref = useRef<THREE.Mesh>(null)
-  useFrame((s) => {
+  useFrame(() => {
     if (ref.current) {
       ref.current.rotation.y += 0.01
       ref.current.scale.setScalar(hovered ? 1.5 : 1)
@@ -19,7 +19,7 @@ function Atom({ pos, color, hovered }: { pos: THREE.Vector3; color: string; hove
   })
   return (
     <mesh ref={ref} position={pos} castShadow>
-      <sphereGeometry args={[0.4, 16, 16]} />
+      <sphereGeometry args={[0.32, 16, 16]} />
       <meshStandardMaterial color={color} emissive={color} emissiveIntensity={hovered ? 0.8 : 0.3} metalness={0.3} roughness={0.4} />
     </mesh>
   )
@@ -29,16 +29,17 @@ function Bond({ from, to }: { from: THREE.Vector3; to: THREE.Vector3 }) {
   const dir = new THREE.Vector3().subVectors(to, from)
   const len = dir.length()
   const mid = new THREE.Vector3().addVectors(from, to).multiplyScalar(0.5)
+  const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize())
   return (
-    <mesh position={mid} castShadow>
+    <mesh position={mid} quaternion={quat} castShadow>
       <cylinderGeometry args={[0.06, 0.06, len, 8]} />
       <meshStandardMaterial color="#0d9488" emissive="#0d9488" emissiveIntensity={0.2} transparent opacity={0.6} />
     </mesh>
   )
 }
 
-function Helix({ basePairs = 30, radius = 1.2, height = 15, turns = 3, autoRotate = true }: { basePairs?: number; radius?: number; height?: number; turns?: number; autoRotate?: boolean }) {
-  const [hovered, setHovered] = useState<number | null>(null)
+function Helix({ basePairs = 30, radius = 1.4, height = 9, turns = 2, autoRotate = true }: { basePairs?: number; radius?: number; height?: number; turns?: number; autoRotate?: boolean }) {
+  const [hovered] = useState<number | null>(null)
   const atoms: THREE.Vector3[] = []
   const bonds: { from: THREE.Vector3; to: THREE.Vector3 }[] = []
   const baseTypes = ['A', 'T', 'G', 'C']
@@ -69,10 +70,10 @@ function Helix({ basePairs = 30, radius = 1.2, height = 15, turns = 3, autoRotat
           <Atom key={i} pos={pos} color={BASE_COLORS[base]} hovered={isHovered} />
         )
       })}
-      <Html position={[0, height / 2 + 1, 0]} center>
-        <div className="text-center pointer-events-none">
-          <div className="text-white font-bold text-lg">DNA Double Helix</div>
-          <div className="text-slate-300 text-xs">{basePairs} base pairs • Interactive 3D</div>
+      <Html position={[0, -height / 2 - 0.9, 0]} center>
+        <div className="text-center pointer-events-none whitespace-nowrap">
+          <div className="text-slate-900 dark:text-white font-semibold text-base">DNA Double Helix</div>
+          <div className="text-slate-500 dark:text-slate-400 text-xs">{basePairs} base pairs • Interactive 3D</div>
         </div>
       </Html>
       <OrbitControls enablePan={false} enableZoom={true} maxZoom={20} minZoom={8} autoRotate={autoRotate} autoRotateSpeed={0.5} />
@@ -82,13 +83,16 @@ function Helix({ basePairs = 30, radius = 1.2, height = 15, turns = 3, autoRotat
 
 function Particles({ count = 100 }: { count?: number }) {
   const ref = useRef<THREE.Points>(null)
-  useFrame((s) => { if (ref.current) ref.current.rotation.y += 0.005 })
+  useFrame(() => { if (ref.current) ref.current.rotation.y += 0.005 })
+  const geom = useMemo(() => {
+  let seed = 7
+  const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
   const pos = new Float32Array(count * 3)
   const col = new Float32Array(count * 3)
   for (let i = 0; i < count; i++) {
-    const r = 5 + Math.random() * 10
-    const theta = Math.random() * Math.PI * 2
-    const phi = Math.acos(2 * Math.random() - 1)
+    const r = 5 + rand() * 10
+    const theta = rand() * Math.PI * 2
+    const phi = Math.acos(2 * rand() - 1)
     pos[i*3] = r * Math.sin(phi) * Math.cos(theta)
     pos[i*3+1] = r * Math.sin(phi) * Math.sin(theta)
     pos[i*3+2] = r * Math.cos(phi)
@@ -97,9 +101,11 @@ function Particles({ count = 100 }: { count?: number }) {
   const geom = new THREE.BufferGeometry()
   geom.setAttribute('position', new THREE.BufferAttribute(pos, 3))
   geom.setAttribute('color', new THREE.BufferAttribute(col, 3))
+  return geom
+  }, [count])
   return (
     <points ref={ref}>
-      <bufferGeometry attach="geometry" {...geom} />
+      <primitive object={geom} attach="geometry" />
       <pointsMaterial size={0.06} vertexColors toneMapped={false} transparent opacity={0.5} />
     </points>
   )
@@ -108,13 +114,11 @@ function Particles({ count = 100 }: { count?: number }) {
 export function DNAHelixCanvas({ basePairs = 30, autoRotate = true, showLabels = true }: { basePairs?: number; autoRotate?: boolean; showLabels?: boolean }) {
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
-      <Canvas camera={{ position: [0, 0, 10], fov: 50 }} gl={{ antialias: true }} style={{ width: '100%', height: '100%' }}>
+      <Canvas camera={{ position: [0, 0, 14], fov: 50 }} gl={{ antialias: true, alpha: true }} style={{ width: '100%', height: '100%' }}>
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={1} />
         <directionalLight position={[-5, -5, -5]} intensity={0.4} />
         <pointLight position={[0, 5, 0]} color="#10b981" intensity={0.5} />
-        {/* @ts-ignore */}
-        <fog color="#0a0a0a" near={5} far={25} />
         <Particles count={80} />
         <Helix basePairs={basePairs} autoRotate={autoRotate} />
       </Canvas>
