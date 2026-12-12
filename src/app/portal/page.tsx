@@ -115,7 +115,7 @@ export default function PortalPage() {
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center gap-4">
               <Link href="/portal" className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center">
                   <Brain className="h-5 w-5 text-white" />
                 </div>
                 <span className="font-bold text-slate-900 dark:text-white">Microinformatics Portal</span>
@@ -179,7 +179,7 @@ export default function PortalPage() {
                 )}
               </div>
 
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center text-white font-medium">
+              <div className="w-8 h-8 rounded-full bg-emerald-600 flex items-center justify-center text-white font-medium">
                 MA
               </div>
               <Button variant="ghost" size="sm" onClick={() => {}}>Logout</Button>
@@ -214,7 +214,7 @@ function DashboardView({ stats, totalProgress, courses, upcomingSessions, achiev
             <p className="text-slate-600 dark:text-slate-300 mt-1">Here's your learning progress overview</p>
           </div>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center">
+            <div className="w-20 h-20 rounded-2xl bg-emerald-600 flex items-center justify-center">
               <span className="text-3xl font-bold text-white">{totalProgress}%</span>
             </div>
             <div className="text-right">
@@ -224,7 +224,7 @@ function DashboardView({ stats, totalProgress, courses, upcomingSessions, achiev
                   initial={{ width: 0 }}
                   animate={{ width: `${totalProgress}%` }}
                   transition={{ duration: 1, delay: 0.3 }}
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500"
+                  className="h-full rounded-full bg-emerald-600"
                 />
               </div>
             </div>
@@ -242,8 +242,8 @@ function DashboardView({ stats, totalProgress, courses, upcomingSessions, achiev
                     <p className="text-sm text-slate-500 dark:text-slate-400">{stat.label}</p>
                     <p className="text-3xl font-bold text-slate-900 dark:text-white mt-1">{stat.value}</p>
                   </div>
-                  <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: `${stat.color}10` }}>
-                    <stat.icon className="h-6 w-6" style={{ color: stat.color }} />
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center bg-emerald-50 dark:bg-emerald-500/10">
+                    <stat.icon className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
                   </div>
                 </div>
               </Card>
@@ -319,8 +319,8 @@ function DashboardView({ stats, totalProgress, courses, upcomingSessions, achiev
               ].map((action, i) => (
                 <motion.div key={action.title} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: i * 0.1 }}>
                   <Link href={action.href} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-colors text-left group block">
-                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style={{ background: `linear-gradient(135deg, ${action.color.split(' to ')[0]}, ${action.color.split(' to ')[1]})` }}>
-                      <action.icon className="h-5 w-5 text-white" />
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-3 bg-emerald-50 dark:bg-emerald-500/10">
+                      <action.icon className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
                     </div>
                     <p className="font-medium text-slate-900 dark:text-white">{action.title}</p>
                     <p className="text-sm text-slate-500 dark:text-slate-400">{action.desc}</p>
@@ -468,8 +468,8 @@ function CourseProgressCard({ course }: any) {
   return (
     <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-colors">
       <div className="flex items-start justify-between mb-3">
-        <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${course.color.split(' to ')[0]}, ${course.color.split(' to ')[1]})` }}>
-          <course.icon className="h-5 w-5 text-white" />
+        <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-emerald-50 dark:bg-emerald-500/10">
+          <course.icon className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
         </div>
         <Badge variant={course.status === 'Completed' ? 'success' : 'warning'} className="text-xs">{course.status}</Badge>
       </div>
@@ -480,8 +480,7 @@ function CourseProgressCard({ course }: any) {
           initial={{ width: 0 }}
           animate={{ width: `${course.progress}%` }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="h-full rounded-full"
-          style={{ background: `linear-gradient(90deg, ${course.color.split(' to ')[0]}, ${course.color.split(' to ')[1]})` }}
+          className="h-full rounded-full bg-emerald-600"
         />
       </div>
       <div className="flex items-center justify-between text-sm">
@@ -497,8 +496,8 @@ function CourseProgressCard({ course }: any) {
 function CourseCard({ course }: any) {
   return (
     <Card variant="elevated" hover className="h-full flex flex-col">
-      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style={{ background: `linear-gradient(135deg, ${course.color.split(' to ')[0]}, ${course.color.split(' to ')[1]})` }}>
-        <course.icon className="h-6 w-6 text-white" />
+      <div className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-emerald-50 dark:bg-emerald-500/10">
+        <course.icon className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
       </div>
       <div className="flex items-center justify-between mb-2">
         <Badge variant="outline" className="text-xs">{course.category}</Badge>
@@ -510,8 +509,7 @@ function CourseCard({ course }: any) {
           initial={{ width: 0 }}
           animate={{ width: `${course.progress}%` }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="h-full rounded-full"
-          style={{ background: `linear-gradient(90deg, ${course.color.split(' to ')[0]}, ${course.color.split(' to ')[1]})` }}
+          className="h-full rounded-full bg-emerald-600"
         />
       </div>
       <div className="text-sm text-slate-500 dark:text-slate-400 mb-4">{course.lessonsCompleted}/{course.totalLessons} lessons</div>
@@ -530,23 +528,21 @@ function SessionCard({ session, detailed }: { session: any; detailed?: boolean }
   }
 
   return (
-    <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center gap-4">
-      <div className="w-14 h-14 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: typeColors[session.type] }}>
-        <Clock className="h-6 w-6" style={{ color: typeColors[session.type].split(' ')[1] }} />
+    // stacked layout so it fits the narrow sidebar column as well as the full-width schedule
+    <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        <span className={`px-2 py-0.5 text-xs font-medium rounded-full capitalize whitespace-nowrap ${typeColors[session.type]}`}>{session.type.replace('-', ' ')}</span>
+        <Badge variant="outline" size="sm" className="whitespace-nowrap">{session.course}</Badge>
       </div>
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1">
-          <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${typeColors[session.type]}`}>{session.type.replace('-', ' ')}</span>
-          <Badge variant="outline" className="text-xs">{session.course}</Badge>
-        </div>
-        <h4 className="font-medium text-slate-900 dark:text-white">{session.title}</h4>
-        {detailed && <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Zoom link available 15 mins before session</p>}
+      <h4 className="font-medium text-slate-900 dark:text-white">{session.title}</h4>
+      {detailed && <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Zoom link available 15 mins before session</p>}
+      <div className="mt-3 flex items-center justify-between gap-3">
+        <p className="flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+          <Clock className="h-4 w-4 shrink-0" />
+          <span className="font-medium text-slate-900 dark:text-white">{session.date}</span> · {session.time}
+        </p>
+        <Button variant="outline" size="sm">Join</Button>
       </div>
-      <div className="text-right">
-        <p className="font-medium text-slate-900 dark:text-white">{session.date}</p>
-        <p className="text-sm text-slate-500 dark:text-slate-400">{session.time}</p>
-      </div>
-      <Button variant="outline" size="sm">Join</Button>
     </div>
   )
 }
@@ -554,8 +550,8 @@ function SessionCard({ session, detailed }: { session: any; detailed?: boolean }
 function AchievementItem({ achievement }: any) {
   return (
     <div className="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50">
-      <div className="w-8 h-8 rounded-full flex items-center justify-center" style={{ background: `${achievement.color}10` }}>
-        <achievement.icon className="h-4 w-4" style={{ color: achievement.color }} />
+      <div className="w-8 h-8 rounded-full flex items-center justify-center bg-emerald-50 dark:bg-emerald-500/10">
+        <achievement.icon className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
       </div>
       <div>
         <p className="font-medium text-slate-900 dark:text-white text-sm">{achievement.title}</p>
@@ -568,8 +564,8 @@ function AchievementItem({ achievement }: any) {
 function AchievementCard({ achievement }: any) {
   return (
     <Card variant="outlined" hover className="p-5 text-center">
-      <div className="w-14 h-14 mx-auto mb-3 rounded-full flex items-center justify-center" style={{ background: `${achievement.color}10` }}>
-        <achievement.icon className="h-7 w-7" style={{ color: achievement.color }} />
+      <div className="w-14 h-14 mx-auto mb-3 rounded-full flex items-center justify-center bg-emerald-50 dark:bg-emerald-500/10">
+        <achievement.icon className="h-7 w-7 text-emerald-700 dark:text-emerald-400" />
       </div>
       <h4 className="font-bold text-slate-900 dark:text-white mb-1">{achievement.title}</h4>
       <p className="text-sm text-slate-500 dark:text-slate-400">Earned {achievement.date}</p>

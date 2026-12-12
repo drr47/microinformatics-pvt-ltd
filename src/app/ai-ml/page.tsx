@@ -65,8 +65,8 @@ export default function AIMLPage() {
               >
                 <Card variant="elevated" hover className="h-full group">
                   <CardHeader>
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${track.accent} flex items-center justify-center mb-3`}>
-                      <track.icon className="h-6 w-6 text-white" />
+                    <div className={`w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center mb-3`}>
+                      <track.icon className="h-6 w-6 text-emerald-700 dark:text-emerald-400" />
                     </div>
                     <CardTitle className="text-xl">{track.title}</CardTitle>
                     <CardDescription>{track.description}</CardDescription>

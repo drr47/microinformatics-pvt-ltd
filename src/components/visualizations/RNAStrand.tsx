@@ -56,7 +56,7 @@ export function RNAStrandCanvas({ length = 30 }: { length?: number }) {
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
-      <Canvas camera={{ position: [0, 0, 12], fov: 50 }} gl={{ antialias: true }} style={{ width: '100%', height: '100%' }}>
+      <Canvas camera={{ position: [0, 0, 15], fov: 50 }} gl={{ antialias: true, alpha: true }} style={{ width: '100%', height: '100%' }}>
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={1} />
         <pointLight position={[0, 3, 0]} color="#10b981" intensity={0.5} />
@@ -68,12 +68,6 @@ export function RNAStrandCanvas({ length = 30 }: { length?: number }) {
           ))}
         </AutoRotateGroup>
         <OrbitControls enablePan={false} autoRotate autoRotateSpeed={0.3} />
-        <Html position={[0, 5, 0]} center>
-          <div className="text-center pointer-events-none">
-            <div className="text-white font-bold text-lg">RNA Single Strand</div>
-            <div className="text-slate-300 text-xs">{length} nucleotides</div>
-          </div>
-        </Html>
       </Canvas>
     </div>
   )

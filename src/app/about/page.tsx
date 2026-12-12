@@ -25,9 +25,9 @@ const team = [
 ]
 
 const incubators = [
-  { name: 'National Incubation Center (NIC) Faisalabad', description: "Pakistan's premier technology incubator under the Ministry of IT & Telecom.", since: '2024', accent: 'from-blue-500 to-cyan-500' },
-  { name: 'Beaconhouse International College', description: 'Academic partner providing research facilities and a student pipeline for training programs.', since: '2024', accent: 'from-emerald-500 to-teal-500' },
-  { name: 'Ignite National Technology Fund', description: 'Government funding body supporting early-stage deep tech startups in Pakistan.', since: '2024', accent: 'from-purple-500 to-pink-500' },
+  { name: 'National Incubation Center (NIC) Faisalabad', description: "Pakistan's premier technology incubator under the Ministry of IT & Telecom.", since: '2024' },
+  { name: 'Beaconhouse International College', description: 'Academic partner providing research facilities and a student pipeline for training programs.', since: '2024' },
+  { name: 'Ignite National Technology Fund', description: 'Government funding body supporting early-stage deep tech startups in Pakistan.', since: '2024' },
 ]
 
 export default function AboutPage() {
@@ -61,8 +61,8 @@ export default function AboutPage() {
                 <Card variant="elevated" hover className="h-full">
                   <CardContent className="p-6">
                     <div className="flex items-start gap-5">
-                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center flex-shrink-0">
-                        <span className="text-xl font-bold text-white">
+                      <div className="w-16 h-16 rounded-full bg-emerald-50 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-500/10 dark:ring-emerald-400/20 flex items-center justify-center flex-shrink-0">
+                        <span className="text-lg font-semibold text-emerald-700 dark:text-emerald-400">
                           {member.name.split(' ').map((n) => n[0]).join('')}
                         </span>
                       </div>
@@ -102,7 +102,6 @@ export default function AboutPage() {
               >
                 <Card variant="elevated" hover className="h-full">
                   <CardContent className="p-6">
-                    <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${incubator.accent} mb-4`} />
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{incubator.name}</h3>
                     <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">{incubator.description}</p>
                     <span className="text-xs text-slate-500 dark:text-slate-400">Partner since {incubator.since}</span>

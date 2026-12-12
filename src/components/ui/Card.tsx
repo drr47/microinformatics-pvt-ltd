@@ -11,9 +11,9 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 export const Card = forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant = 'default', hover = false, children, ...props }, ref) => {
     const variants = {
-      default: 'bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700',
-      elevated: 'bg-white dark:bg-slate-800 shadow-xl border-none',
-      outlined: 'bg-transparent border-2 border-slate-200 dark:border-slate-700',
+      default: 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800',
+      elevated: 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm',
+      outlined: 'bg-transparent border border-slate-200 dark:border-slate-800',
       glass: 'bg-white/10 dark:bg-slate-800/10 backdrop-blur-xl border border-white/20 dark:border-slate-700/20',
     }
 
@@ -23,7 +23,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         className={cn(
           'rounded-2xl transition-all duration-300 overflow-hidden',
           variants[variant],
-          hover && 'hover:shadow-2xl hover:-translate-y-1 hover:border-emerald-500/50 dark:hover:border-emerald-500/50',
+          hover && 'hover:shadow-lg hover:shadow-slate-900/5 hover:border-emerald-600/40 dark:hover:border-emerald-500/40',
           className
         )}
         {...props}

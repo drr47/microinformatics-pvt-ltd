@@ -16,7 +16,7 @@ export default function NotFound() {
         className="text-center max-w-md"
       >
         <div className="mb-8">
-          <span className="text-9xl font-bold bg-gradient-to-r from-emerald-500 to-teal-500 bg-clip-text text-transparent">
+          <span className="text-9xl font-bold text-emerald-600 dark:text-emerald-400">
             404
           </span>
         </div>

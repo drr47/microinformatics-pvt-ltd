@@ -15,18 +15,19 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
     
     const variants = {
-      primary: 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white hover:from-emerald-700 hover:to-teal-700 focus:ring-emerald-500 shadow-lg shadow-emerald-500/25',
+      primary: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500 shadow-sm',
       secondary: 'bg-slate-900 text-white hover:bg-slate-800 focus:ring-slate-500 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-100',
-      outline: 'border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 focus:ring-emerald-500 dark:border-emerald-400 dark:text-emerald-400 dark:hover:bg-emerald-900/20',
+      outline: 'border border-slate-300 text-slate-900 hover:border-slate-400 hover:bg-slate-50 focus:ring-slate-400 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800',
       ghost: 'text-slate-600 hover:bg-slate-100 focus:ring-slate-500 dark:text-slate-300 dark:hover:bg-slate-800',
-      gradient: 'bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 text-white hover:from-emerald-700 hover:via-teal-700 hover:to-cyan-700 focus:ring-emerald-500 shadow-lg shadow-emerald-500/30',
+      // kept as an alias of primary so older pages render in the same flat style
+      gradient: 'bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500 shadow-sm',
     }
 
     const sizes = {
       sm: 'px-4 py-2 text-sm gap-1.5',
       md: 'px-6 py-3 text-base gap-2',
-      lg: 'px-8 py-4 text-lg gap-2',
-      xl: 'px-10 py-5 text-xl gap-3',
+      lg: 'px-6 py-3 text-base font-semibold gap-2',
+      xl: 'px-7 py-3.5 text-base font-semibold gap-2',
     }
 
     const classNameValue = cn(baseStyles, variants[variant], sizes[size], className)

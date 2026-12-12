@@ -61,7 +61,7 @@ export function ProteinFoldingCanvas({ length = 40 }: { length?: number }) {
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', overflow: 'hidden' }}>
-      <Canvas camera={{ position: [0, 0, 12], fov: 50 }} gl={{ antialias: true }} style={{ width: '100%', height: '100%' }}>
+      <Canvas camera={{ position: [0, 0, 20], fov: 50 }} gl={{ antialias: true, alpha: true }} style={{ width: '100%', height: '100%' }}>
         <ambientLight intensity={0.6} />
         <directionalLight position={[5, 5, 5]} intensity={1} />
         <pointLight position={[0, 5, 0]} color="#10b981" intensity={0.5} />
@@ -74,9 +74,7 @@ export function ProteinFoldingCanvas({ length = 40 }: { length?: number }) {
         </AutoRotateGroup>
         <OrbitControls enablePan={false} autoRotate autoRotateSpeed={0.3} />
         <Html position={[0, 7, 0]} center>
-          <div className="text-center pointer-events-none">
-            <div className="text-white font-bold text-lg">Protein Folding</div>
-            <div className="text-slate-300 text-xs">{length} amino acids • Click Fold/Unfold</div>
+          <div className="text-center">
             <button onClick={() => setFolded(!folded)} className="mt-2 px-4 py-1 bg-emerald-600 text-white rounded-lg text-xs hover:bg-emerald-700 transition-colors">
               {folded ? 'Unfold' : 'Fold'}
             </button>
