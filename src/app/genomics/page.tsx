@@ -17,9 +17,9 @@ const tracks = [
 ]
 
 const visualizations = [
-  { title: 'DNA Double Helix', component: DNAHelix, accent: 'from-emerald-500 to-teal-500' },
-  { title: 'RNA Strand', component: RNAStrand, accent: 'from-blue-500 to-cyan-500' },
-  { title: 'Protein Folding', component: ProteinFolding, accent: 'from-purple-500 to-pink-500' },
+  { title: 'DNA Double Helix', component: DNAHelix },
+  { title: 'RNA Strand', component: RNAStrand },
+  { title: 'Protein Folding', component: ProteinFolding },
 ]
 
 export default function GenomicsPage() {
@@ -81,11 +81,10 @@ export default function GenomicsPage() {
                 transition={{ duration: 0.5, delay: 0.4 + i * 0.1 }}
               >
                 <Card variant="elevated" hover className="h-full overflow-hidden">
-                  <div className={`h-1 w-full bg-gradient-to-r ${viz.accent}`} />
-                  <CardContent className="p-4">
+                                    <CardContent className="p-4">
                     <h3 className="text-sm font-semibold text-slate-900 dark:text-white mb-3 text-center">{viz.title}</h3>
                     <div className="h-[360px] w-full">
-                      <viz.component />
+                      <viz.component height={360} />
                     </div>
                   </CardContent>
                 </Card>

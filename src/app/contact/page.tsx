@@ -97,8 +97,8 @@ export default function ContactPage() {
               >
                 <Card variant="elevated" hover className="h-full">
                   <CardContent className="p-6">
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center mb-4">
-                      <info.icon className="h-6 w-6 text-white" />
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 flex items-center justify-center mb-4">
+                      <info.icon className="h-5 w-5 text-emerald-700 dark:text-emerald-400" />
                     </div>
                     <h3 className="font-bold text-slate-900 dark:text-white mb-3">{info.title}</h3>
                     <div className="space-y-1 text-sm text-slate-600 dark:text-slate-300">

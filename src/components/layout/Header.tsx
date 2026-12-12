@@ -37,6 +37,9 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  // the student portal has its own header
+  if (pathname?.startsWith('/portal')) return null
+
   return (
     <header
       className={cn(
