@@ -1,114 +1,214 @@
 'use client'
 
-import { motion } from 'framer-motion'
+// Home page sections: hero, stats, divisions, course preview, learning path, call to action.
+
+import { motion, useReducedMotion } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle, Users, Award, FlaskConical, Cpu, Globe, Sparkles } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { Card, CardContent } from '@/components/ui/Card'
-import { Badge } from '@/components/ui/Badge'
-import { DNAHelix } from '@/components/visualizations/DNAHelix'
+import { ArrowRight } from 'lucide-react'
+import { GenomeBrowser } from '@/components/visualizations/GenomeBrowser'
+import { courses } from '@/lib/courses'
 
-const stats = [
-  { value: '100+', label: 'Students Trained', icon: Users },
-  { value: '15+', label: 'Research Publications', icon: FlaskConical },
-  { value: '3', label: 'Incubation Centers', icon: Award },
-  { value: '5+', label: 'AI Models Deployed', icon: Cpu },
-]
+const container = 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'
+const eyebrow = 'text-sm font-semibold text-emerald-700 dark:text-emerald-400'
+const h2 = 'mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white'
+const primaryBtn = 'inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 transition-colors'
+const textLink = 'group inline-flex items-center gap-1.5 font-semibold text-slate-900 dark:text-white hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors'
 
-const trustBadges = [
-  'NIC Faisalabad Incubated',
-  'Ignite Funded',
-  'Beaconhouse Partner',
-  'Govt. Recognized',
+const backers = [
+  { name: 'NIC Faisalabad', role: 'Incubated' },
+  { name: 'Ignite', role: 'Funded' },
+  { name: 'Beaconhouse International College', role: 'Partner' },
+  { name: 'Government of Pakistan', role: 'Recognized' },
 ]
 
 export function Hero() {
+  const reduce = useReducedMotion()
+  const rise = (delay: number) =>
+    reduce ? {} : { initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay } }
+
   return (
-    <section className="relative min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5rem)] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950" />
-      <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial from-emerald-500/10 via-transparent to-transparent rounded-full blur-3xl animate-pulse-glow" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="text-center lg:text-left space-y-6">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="flex items-center justify-center lg:justify-start gap-3 flex-wrap">
-              <Badge variant="gradient"><Sparkles className="h-3 w-3 mr-1" />Bio-IT & Healthcare AI Startup</Badge>
-              <Badge variant="success">Incubated at NIC Faisalabad</Badge>
-              <Badge variant="info">Ignite Funded</Badge>
-            </motion.div>
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-              Bridging Life Sciences <br />
-              <span className="gradient-text">with Advanced Computing</span>
+    <section className="relative overflow-hidden bg-white dark:bg-slate-950">
+      {/* faint grid, faded out toward the edges */}
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-50 dark:opacity-25 [background-image:linear-gradient(to_right,rgb(148_163_184/0.15)_1px,transparent_1px),linear-gradient(to_bottom,rgb(148_163_184/0.15)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]"
+      />
+      <div className={`relative ${container} pt-14 pb-20 lg:pt-24 lg:pb-28`}>
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-6 min-w-0">
+            <motion.p {...rise(0)} className={eyebrow}>Bio-IT &amp; Healthcare AI · Faisalabad, Pakistan</motion.p>
+            <motion.h1 {...rise(0.08)} className="mt-4 text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900 dark:text-white">
+              Bridging life sciences with <span className="text-emerald-600 dark:text-emerald-400">advanced computing</span>.
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.4 }} className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0">
-              Microinformatics empowers the next generation of bioinformaticians, AI researchers, and healthcare innovators through cutting-edge training, research, and technology development.
+            <motion.p {...rise(0.16)} className="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300 max-w-xl">
+              Microinformatics trains the next generation of bioinformaticians, AI researchers and healthcare innovators, and builds the tools they use.
             </motion.p>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6 }} className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <Button size="lg" variant="gradient" asChild className="group w-full sm:w-auto whitespace-nowrap"><Link href="/courses#apply">Explore Courses <ArrowRight className="h-5 w-5 ml-2 transition-transform group-hover:translate-x-1" /></Link></Button>
-              <Button size="lg" variant="outline" asChild className="w-full sm:w-auto whitespace-nowrap"><Link href="/genomics">View Interactive Genomics</Link></Button>
+            <motion.div {...rise(0.24)} className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-7">
+              <Link href="/courses#apply" className={primaryBtn}>
+                Explore courses <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/genomics" className={`${textLink} justify-center sm:justify-start py-2`}>
+                View interactive genomics <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.8 }} className="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-sm text-slate-500 dark:text-slate-400">
-              {trustBadges.map((badge) => (<span key={badge} className="flex items-center gap-1.5"><CheckCircle className="h-4 w-4 text-emerald-500" />{badge}</span>))}
-            </motion.div>
+
+            <motion.dl {...rise(0.32)} className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-x-6 gap-y-5">
+              {backers.map((b) => (
+                <div key={b.name}>
+                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-400 dark:text-slate-500">{b.role}</dt>
+                  <dd className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">{b.name}</dd>
+                </div>
+              ))}
+            </motion.dl>
           </div>
-          <div className="w-full max-w-md mx-auto lg:max-w-none"><DNAHelix basePairs={24} height={460} /></div>
+
+          <motion.div {...(reduce ? {} : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: 0.2 } })} className="lg:col-span-6 min-w-0">
+            <GenomeBrowser />
+          </motion.div>
         </div>
       </div>
     </section>
   )
 }
+
+const stats = [
+  { value: '100+', label: 'Students trained' },
+  { value: '15+', label: 'Research publications' },
+  { value: '3', label: 'Incubation centers' },
+  { value: '5+', label: 'AI models deployed' },
+]
 
 export function Stats() {
   return (
-    <section className="py-14 lg:py-20 bg-white dark:bg-slate-950 border-y border-slate-100 dark:border-slate-900">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-          {stats.map((stat, i) => (
-            <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.1 }} className="text-center p-4">
-              <div className="flex flex-col items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center"><stat.icon className="h-6 w-6 text-white" /></div>
-                <div className="text-3xl font-bold text-slate-900 dark:text-white">{stat.value}</div>
-                <div className="text-sm text-slate-600 dark:text-slate-300">{stat.label}</div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <section className="border-y border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50">
+      <dl className={`${container} grid grid-cols-2 lg:grid-cols-4`}>
+        {stats.map((s, i) => (
+          <div
+            key={s.label}
+            className={`flex flex-col-reverse py-10 lg:py-12 px-4 sm:px-6 ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''} border-slate-200 dark:border-slate-800`}
+          >
+            <dt className="mt-2 text-sm text-slate-600 dark:text-slate-400">{s.label}</dt>
+            <dd className="text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-white">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   )
 }
 
-const services = [
-  { title: 'Computational Biology & Bioinformatics', description: 'NGS analysis, multiomics, CADD, and cheminformatics.', icon: FlaskConical, color: 'from-emerald-500 to-teal-500', href: '/genomics', features: ['WGS/WES', 'Multiomics', 'CADD', 'Cheminformatics'] },
-  { title: 'AI/ML for Healthcare', description: 'AI diagnostics, generative AI, prompt engineering for biology.', icon: Cpu, href: '/ai-ml', color: 'from-blue-500 to-cyan-500', features: ['ML Diagnostics', 'Gen AI', 'Prompt Eng'] },
-  { title: 'AI Center of Excellence', description: 'Pakistan flagship center for medical AI research and drug discovery.', icon: Globe, href: '/ai-center', color: 'from-purple-500 to-pink-500', features: ['Research', 'Drug Discovery', 'Partnerships'] },
+const divisions = [
+  { title: 'Computational Biology & Bioinformatics', desc: 'NGS analysis, multiomics, computer-aided drug design and cheminformatics, taught and practised on real data.', href: '/genomics', tags: ['WGS / WES', 'Multiomics', 'CADD', 'Cheminformatics'] },
+  { title: 'AI / ML for Healthcare', desc: 'Machine-learning diagnostics, generative AI and prompt engineering applied to biology and medicine.', href: '/ai-ml', tags: ['ML diagnostics', 'Generative AI', 'Prompt engineering'] },
+  { title: 'AI Center of Excellence', desc: 'A flagship center in Pakistan for medical AI research, drug discovery and industry partnerships.', href: '/ai-center', tags: ['Research', 'Drug discovery', 'Partnerships'] },
 ]
 
 export function Services() {
   return (
-    <section className="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-center max-w-2xl mx-auto mb-16">
-          <Badge variant="gradient" className="mb-4">Our Core Divisions</Badge>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4">Specialized Programs <span className="gradient-text">For Every Career</span></h2>
-          <p className="text-lg text-slate-600 dark:text-slate-300">From undergraduate students to industry professionals, our divisions cover the complete spectrum of bioinformatics, AI, and digital innovation.</p>
-        </motion.div>
-        <div className="grid md:grid-cols-3 gap-6">
-          {services.map((service, i) => (
-            <motion.div key={service.title} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: i * 0.1 }}>
-              <Card variant="elevated" hover className="h-full group relative overflow-hidden">
-                <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${service.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`} />
-                <CardContent className="p-6 h-full flex flex-col">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.color} mb-4 flex items-center justify-center`}><service.icon className="h-6 w-6 text-white" /></div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">{service.title}</h3>
-                  <p className="text-slate-600 dark:text-slate-300 mb-4 flex-1">{service.description}</p>
-                  <ul className="space-y-1 mb-4">{service.features.map((f) => <li key={f} className="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300"><CheckCircle className="h-3 w-3 text-emerald-500" />{f}</li>)}</ul>
-                  <Button variant="outline" asChild className="w-full"><Link href={service.href}>Learn More <ArrowRight className="h-4 w-4 ml-1" /></Link></Button>
-                </CardContent>
-              </Card>
-            </motion.div>
+    <section className="py-20 lg:py-28 bg-white dark:bg-slate-950">
+      <div className={container}>
+        <div className="max-w-2xl">
+          <p className={eyebrow}>What we do</p>
+          <h2 className={h2}>Three divisions, from the classroom to the lab.</h2>
+          <p className="mt-4 text-lg text-slate-600 dark:text-slate-300">For undergraduates, researchers and industry professionals working across bioinformatics, AI and digital health.</p>
+        </div>
+
+        <div className="mt-14 grid md:grid-cols-3 border-t border-slate-200 dark:border-slate-800">
+          {divisions.map((d, i) => (
+            <Link
+              key={d.title}
+              href={d.href}
+              className={`group flex flex-col pt-8 pb-10 md:px-8 md:first:pl-0 md:last:pr-0 ${i > 0 ? 'border-t md:border-t-0 md:border-l' : ''} border-slate-200 dark:border-slate-800`}
+            >
+              <span className="font-mono text-sm text-slate-400 dark:text-slate-500">0{i + 1}</span>
+              <h3 className="mt-4 text-xl font-semibold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">{d.title}</h3>
+              <p className="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed flex-1">{d.desc}</p>
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {d.tags.map((t) => (
+                  <li key={t} className="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1 text-xs font-medium text-slate-600 dark:text-slate-300">{t}</li>
+                ))}
+              </ul>
+              <span className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
           ))}
         </div>
+      </div>
+    </section>
+  )
+}
+
+const FEATURED = ['ngs', 'ai-ml', 'python-bio']
+
+export function Courses() {
+  const featured = courses.filter((c) => FEATURED.includes(c.id))
+  return (
+    <section className="py-20 lg:py-28 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+      <div className={container}>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className={eyebrow}>Courses</p>
+            <h2 className={h2}>Hands-on programs, beginner to advanced.</h2>
+          </div>
+          <Link href="/courses" className={textLink}>
+            All {courses.length} courses <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+
+        <div className="mt-12 grid md:grid-cols-3 gap-6">
+          {featured.map((c) => (
+            <Link
+              key={c.id}
+              href="/courses"
+              className="group flex flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-7 hover:border-emerald-600/50 hover:shadow-lg hover:shadow-slate-900/5 transition-all"
+            >
+              <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span>{c.level}</span><span aria-hidden>·</span><span>{c.duration}</span>
+              </div>
+              <h3 className="mt-3 text-lg font-semibold text-slate-900 dark:text-white">{c.title}</h3>
+              <p className="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed flex-1">{c.desc}</p>
+              <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <span className="text-sm font-semibold text-slate-900 dark:text-white">{c.price}</span>
+                <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const path = [
+  { step: 'Learn', title: 'Take a course', desc: 'Structured programs in NGS, multiomics, Python and healthcare AI, taught on real datasets.', href: '/courses', cta: 'Browse courses' },
+  { step: 'Practise', title: 'Join an internship', desc: 'Work on live projects with mentors and build a portfolio you can show employers.', href: '/courses#internship', cta: 'Apply for internship' },
+  { step: 'Research', title: 'Publish with the AI Center', desc: 'Contribute to medical AI and drug-discovery research with our partners.', href: '/ai-center', cta: 'See the AI Center' },
+]
+
+export function Path() {
+  return (
+    <section className="py-20 lg:py-28 bg-white dark:bg-slate-950">
+      <div className={container}>
+        <div className="max-w-2xl">
+          <p className={eyebrow}>Your path</p>
+          <h2 className={h2}>From your first script to published research.</h2>
+        </div>
+        <ol className="mt-14 grid md:grid-cols-3 gap-10 md:gap-8">
+          {path.map((p, i) => (
+            <li key={p.step}>
+              <div className="flex items-center gap-4">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-semibold text-white">{i + 1}</span>
+                <span className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{p.step}</span>
+                {i < path.length - 1 && <span aria-hidden className="hidden md:block h-px flex-1 bg-slate-200 dark:bg-slate-800" />}
+              </div>
+              <h3 className="mt-5 text-xl font-semibold text-slate-900 dark:text-white">{p.title}</h3>
+              <p className="mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">{p.desc}</p>
+              <Link href={p.href} className={`${textLink} mt-4 text-sm`}>
+                {p.cta} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </Link>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )
@@ -116,16 +216,21 @@ export function Services() {
 
 export function CTA() {
   return (
-    <section className="py-20 lg:py-28 relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600" />
-      <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-10" />
-      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
-        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-          <Badge className="mb-4 mx-auto bg-white/15 text-white dark:bg-white/15 dark:text-white">Ready to Start Your Journey?</Badge>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white mb-6">Join the <span className="text-emerald-200">Bio-IT Revolution</span></h2>
-          <p className="text-lg text-emerald-100 mb-8 max-w-2xl mx-auto">Whether you&apos;re a student, researcher, or professional, Microinformatics has the programs, mentorship, and community to accelerate your career.</p>
-          <Button size="xl" variant="secondary" asChild className="w-full sm:w-auto bg-white text-emerald-700 hover:bg-emerald-50 dark:bg-white dark:text-emerald-700 dark:hover:bg-emerald-50"><Link href="/courses#apply">Apply Now</Link></Button>
-        </motion.div>
+    <section className="pb-20 lg:pb-28 bg-white dark:bg-slate-950">
+      <div className={container}>
+        <div className="relative overflow-hidden rounded-3xl bg-slate-900 ring-1 ring-slate-800 px-6 py-14 sm:px-12 lg:px-16 lg:py-20">
+          <div aria-hidden className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl" />
+          <div className="relative grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-8">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">Start your career in bioinformatics and healthcare AI.</h2>
+              <p className="mt-4 text-lg text-slate-300 max-w-2xl">Programs, mentorship and a research community for students, researchers and professionals.</p>
+            </div>
+            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 lg:justify-end">
+              <Link href="/courses#apply" className={`${primaryBtn} focus-visible:ring-offset-slate-900`}>Apply now</Link>
+              <Link href="/contact" className="inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-base font-semibold text-white ring-1 ring-inset ring-white/25 hover:bg-white/10 transition-colors">Talk to us</Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
